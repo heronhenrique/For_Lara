@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Lara Giovana ❤️</title>
+  
+  <!-- Fontes Elegantes e Sofisticadas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;400;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- RESET & VARIÁVEIS PREMIUM --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.12);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --glass-card-bg: rgba(15, 10, 15, 0.25);
+      --accent-coral: #ff6b6b;
+      --accent-gold: #f4d068;
+      --text-light: #ffffff;
+      --text-muted: #f1f1f5;
+    }
+
+    body {
+      color: var(--text-light);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+      background-color: #0f0a11;
+    }
+
+    /* --- IMAGEM DE FUNDO FIXA --- */
+    .beach-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -2;
+    }
+
+    .beach-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        180deg, 
+        rgba(15, 10, 25, 0.2) 0%, 
+        rgba(234, 114, 91, 0.15) 50%,
+        rgba(15, 10, 25, 0.4) 100%
+      );
+      z-index: -1;
+    }
+
+    /* --- ESTILO GLASSMORPHISM PREMIUM --- */
+    .glass-card {
+      background: var(--glass-card-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* --- BOTÕES CINEMATOGRÁFICOS --- */
+    .btn-premium {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--text-light);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 14px 36px;
+      font-size: 0.85rem;
+      font-family: 'Montserrat', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-premium:hover {
+      transform: translateY(-4px);
+      background: #ffffff;
+      color: #1a0f1a;
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+      border-color: #ffffff;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .hero .glass-card {
+      padding: 60px 40px;
+      text-align: center;
+      max-width: 650px;
+      width: 100%;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 3.2rem;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .hero p {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* --- QUOTE SECTION --- */
+    .quote {
+      min-height: 40vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .quote h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.4rem;
+      max-width: 850px;
+      color: #fff;
+      font-weight: 400;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* --- GALLERY SECTION --- */
+    .gallery {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      font-size: 2.2rem;
+      letter-spacing: 3px;
+      margin-bottom: 50px;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .grid-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      border: 1px solid var(--glass-border);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .grid-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .grid-item:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* --- CARTA ANIMADA --- */
+    .letter {
+      max-width: 750px;
+      margin: 0 auto;
+      padding: 80px 20px;
+      scroll-margin-top: 50px;
+    }
+
+    .paper {
+      padding: 50px 40px;
+      min-height: 320px;
+    }
+
+    .paper h2 {
+      font-family: 'Cinzel', serif;
+      color: #fff;
+      margin-bottom: 25px;
+      letter-spacing: 2px;
+      font-size: 1.8rem;
+    }
+
+    #typing {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      line-height: 1.8;
+      color: #ffffff;
+      white-space: pre-wrap;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* --- MOTIVOS --- */
+    .reasons {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      padding: 30px 15px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .card .icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .card:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-8px);
+    }
+
+    .card:hover .icon {
+      transform: scale(1.25) rotate(5deg);
+    }
+
+    /* --- FINAL & MODAL DE SURPRESA --- */
+    .final {
+      text-align: center;
+      padding: 100px 20px 140px;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 5, 15, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      padding: 20px;
+    }
+
+    .modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      max-width: 500px;
+      width: 100%;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .modal-content h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .modal-content p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 25px;
+    }
+
+    /* --- ANIMATIONS & RESPONSIVIDADE --- */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* OTIMIZAÇÕES PARA SMARTPHONES */
+    @media (max-width: 600px) {
+      .hero .glass-card {
+        padding: 40px 20px;
+      }
+      .hero h1 { 
+        font-size: 2.2rem; 
+        letter-spacing: 1px;
+      }
+      .hero p {
+        font-size: 1rem;
+        margin-bottom: 30px;
+      }
+      .btn-premium {
+        padding: 12px 28px;
+        font-size: 0.8rem;
+      }
+      .quote {
+        min-height: 30vh;
+      }
+      .quote h2 { 
+        font-size: 1.5rem; 
+      }
+      .gallery, .letter, .reasons {
+        padding: 40px 15px;
+      }
+      .section-title { 
+        font-size: 1.6rem; 
+        margin-bottom: 30px;
+      }
+      /* Grid de fotos ajustado para 2 colunas no celular */
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .grid-item {
+        border-radius: 12px;
+      }
+      .paper { 
+        padding: 30px 20px; 
+      }
+      #typing {
+        font-size: 1.1rem;
+      }
+      /* Grid de motivos ajustado para 2 colunas no celular */
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      /* Faz o último item (se for ímpar) ocupar a largura inteira ou se ajustar melhor */
+      .cards .card:last-child {
+        grid-column: span 2;
+      }
+      .final {
+        padding: 60px 20px 100px;
+      }
+      .modal-content {
+        padding: 30px 20px;
+      }
+      .modal-content h3 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Elementos de Fundo da Natureza -->
+  <div class="beach-background"></div>
+  <div class="beach-overlay"></div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="glass-card">
+      <h1>Lara Giovana ❤️</h1>
+      <p>Algumas pessoas tornam a vida mais bonita. Você tornou a minha.</p>
+      <button class="btn-premium" onclick="scrollToLetter()">Abrir Minha Carta 💌</button>
+    </div>
+  </section>
+
+  <!-- Quote Inspirada no Mar -->
+  <section class="quote">
+    <h2>"Como o mar encontra a praia, eu encontrei você."</h2>
+  </section>
+
+  <!-- Galeria Portfólio Minimalista -->
+  <section class="gallery">
+    <h2 class="section-title">Nossos Momentos ✨</h2>
+    <div class="grid">
+      <div class="grid-item"><img src="imagens/foto1.jpeg" alt="Nosso momento 1"></div>
+      <div class="grid-item"><img src="imagens/foto2.jpeg" alt="Nosso momento 2"></div>
+      <div class="grid-item"><img src="imagens/foto.jpeg" alt="Nosso momento 3"></div>
+      <div class="grid-item"><img src="imagens/foto4.jpeg" alt="Nosso momento 4"></div>
+      <div class="grid-item"><img src="imagens/foto5.jpeg" alt="Nosso momento 5"></div>
+      <div class="grid-item"><img src="imagens/foto6.jpeg" alt="Nosso momento 6"></div>
+      <div class="grid-item"><img src="imagens/foto7.jpeg" alt="Nosso momento 7"></div>
+      <div class="grid-item"><img src="imagens/foto 8.jpeg" alt="Nosso momento 8"></div>
+    </div>
+  </section>
+
+  <!-- Seção da Carta Dinâmica -->
+  <section id="carta" class="letter">
+    <div class="glass-card paper">
+      <h2>Para Você ❤️</h2>
+      <p id="typing"></p>
+    </div>
+  </section>
+
+  <!-- Grid de Motivos Transparentes -->
+  <section class="reasons">
+    <h2 class="section-title">Por que eu amo você?</h2>
+    <div class="cards">
+      <div class="glass-card card">
+        <span class="icon">✨</span>
+        <p>Seu Sorriso</p>
+      </div>
+      <div class="glass-card card">
+        <span class="icon">🌅</span>
+        <p>Sua Companhia</p>
+      </div>
+      <div class="glass-card card">
+        <span class="icon">🌴</span>
+        <p>Seu Jeito</p>
+      </div>
+      <div class="glass-card card">
+        <span class="icon">❤️</span>
+        <p>Seu Coração</p>
+      </div>
+      <div class="glass-card card">
+        <span class="icon">❤️</span>
+        <p>Por ser você</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Surpresa Oculta -->
+  <section class="final">
+    <button class="btn-premium" onclick="surpresa()">Abrir Surpresa 🎁</button>
+  </section>
+
+  <!-- Modal Romântica Interativa -->
+  <div id="surpriseModal" class="modal" onclick="fecharSurpresa()">
+    <div class="glass-card modal-content" onclick="event.stopPropagation()">
+      <h3>Nossa Música 🎵</h3>
+      <p>Preparei uma surpresa para nós. Clique abaixo para ouvir a trilha sonora do nosso amor.</p>
+      
+      <!-- BOTÃO DA MÚSICA -->
+      <a href="https://youtu.be/IVuaVyjk1R8?si=erOEFQq7DKPLtOMi" target="_blank" style="text-decoration: none;">
+        <button class="btn-premium">Ouvir Agora ❤️</button>
+      </a>
+    </div>
+  </div>
+
+  <!-- SISTEMA DE INTERAÇÃO -->
+  <script>
+    const textoCarta = `Lara,\n\nDesde que você chegou, cada pequeno detalhe do meu dia ganhou mais cor, mais frescor e muito mais sentido. É como a paz de um fim de tarde à beira-mar.\n\nEscrevi tudo isso apenas para eternizar o quanto a sua presença ilumina a minha vida, acalma o meu coração e traz o melhor de mim à tona.\n\nCom todo o meu amor, para sempre. ❤️`;
+    
+    let index = 0;
+    let hasTyped = false;
+
+    function iniciarEfeitoDigitar() {
+      if (hasTyped) return;
+      hasTyped = true;
+      const elemento = document.getElementById("typing");
+      
+      function digitar() {
+        if (index < textoCarta.length) {
+          elemento.textContent += textoCarta.charAt(index);
+          index++;
+          setTimeout(digitar, 45);
+        }
+      }
+      digitar();
+    }
+
+    function scrollToLetter() {
+      const elementoCarta = document.getElementById("carta");
+      if(elementoCarta) {
+        elementoCarta.scrollIntoView({ behavior: "smooth" });
+        setTimeout(iniciarEfeitoDigitar, 800);
+      }
+    }
+
+    function surpresa() {
+      const modal = document.getElementById("surpriseModal");
+      if(modal) modal.classList.add("active");
+    }
+
+    function fecharSurpresa() {
+      const modal = document.getElementById("surpriseModal");
+      if(modal) modal.classList.remove("active");
+    }
+  </script>
+</body>
+</html>
